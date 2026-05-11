@@ -106,13 +106,16 @@ description: "Optional summary for listings"
 - ✅ Public images resized/optimized; JPEG EXIF metadata stripped from profile photos and blog/project images
 
 ### What's Next (User's Tasks)
-1. **Lists page** - fill in curated lists, then remove `draft: true`
-2. **Principles page** - fill in personal principles, then remove `draft: true`
-3. **GitHub Actions** - user learning, will set up auto-deploy
-4. **Add `lastmod` to existing TIL/Blog posts** - for transparency on older content
+1. **Rewrite AI-drafted copy** - search `SAI-EDIT` in `content/about.md` and `content/now.md`
+2. **Lists page** - fill in curated lists, then remove `draft: true`
+3. **Principles page** - fill in personal principles, then remove `draft: true`
+4. **Projects page controls** - add `weight` and maybe `status` front matter, then update generated card sorting/layout
+5. **Catppuccin theme exploration** - possible via Hextra custom CSS variables/overrides, likely Latte/Mocha
+6. **Add `lastmod` to existing TIL/Blog posts** - for transparency on older content
 
 ### Parked Ideas
 - LLMs.txt support with Human/Machine toggle (see `Sai_offline_inputs.md`)
+- GitHub Actions, merge to main, and public publishing are intentionally parked until Sai asks to resume.
 
 ## Session Notes (2026-05-11)
 
@@ -131,6 +134,12 @@ description: "Optional summary for listings"
 ### Generated Projects Page
 - Added `layouts/projects/list.html`.
 - `content/projects/_index.md` is now just intro copy; project cards are generated from each project page's `description`, `images`, and `imageStyle`.
+- Future improvement: add `weight` for manual ordering and optional `status` for badges/grouping.
+
+### Future Theme Pass
+- Catppuccin is possible inside Hextra using custom CSS rather than a ready-made plugin.
+- Best candidate: Catppuccin Latte for light mode and Mocha for dark mode.
+- Keep this as a dedicated visual pass after content/project structure is stable.
 
 ### Image Hygiene
 - Renamed `static/project-images/let-claude-be-cover.png` to `.jpg` because the file content was JPEG.

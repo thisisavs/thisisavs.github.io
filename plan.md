@@ -53,6 +53,7 @@ Goal: make the project safe to continue locally on this Mac before publishing an
 - GitHub Pages settings and live publishing.
 - Custom domain.
 - `llms.txt` / Human-Machine toggle.
+- Catppuccin visual theme pass.
 - Anonymous comments link.
 - Personal/professional switch.
 
@@ -99,9 +100,11 @@ Goal: make the project safe to continue locally on this Mac before publishing an
 - [ ] **Verify:** New .md file + push = new TIL appears
 
 ### Phase 4: TIB (Projects)
-- [x] Projects section (structure done)
-- [ ] Add real projects
-- [ ] **Verify:** Projects display nicely
+- [x] Projects section with generated cards
+- [ ] Add manual ordering via project front matter, likely `weight`
+- [ ] Add optional project status metadata, likely `status`
+- [ ] Decide project layout style: 2-column cards, compact grid, featured project, or grouped by status
+- [x] **Verify:** Projects display nicely
 
 ### Phase 5: Blog
 - [x] Blog section with listing
@@ -119,6 +122,7 @@ Goal: make the project safe to continue locally on this Mac before publishing an
 - Personal/Professional toggle
 - Letters to AI concept
 - LLMs.txt support with Human/Machine toggle (like parallel.ai) - see Sai_offline_inputs.md
+- Catppuccin theme inside Hextra using custom CSS variables/overrides
 - Custom domain (later, when worth paying)
 
 ---
@@ -172,13 +176,13 @@ git push
 ---
 
 ## Status
-**Current Phase:** Design complete! Ready for content and deployment.
+**Current Phase:** Mac cleanup complete on `macbook-resume-cleanup`; hold merge/publish until Sai explicitly resumes that work.
 **Next Steps:**
-1. Fill in About page placeholders (`content/about.md`) - AI Tool Stack section added
-2. Fill in /now page (`content/now.md`)
-3. Write first real TIL/blog post
-4. Set up GitHub Actions when ready to deploy
-5. Push to GitHub and go live!
+1. Sai rewrites AI-drafted text marked with `SAI-EDIT` in `content/about.md` and `content/now.md`.
+2. Fill in Lists and Principles drafts, then remove `draft: true`.
+3. Add project ordering/status front matter and update `layouts/projects/list.html` when ready.
+4. Explore Catppuccin styling as a separate visual pass.
+5. Keep GitHub Actions, merge to main, and public publishing parked until Sai comes back to those.
 
 See also: `E:\claude_code_home\Sai_todo_personal_website.md` for user's content tasks
 
@@ -243,3 +247,5 @@ Site runs at http://localhost:1313/
 ### Open Questions
 - Cloudflare Pages vs GitHub Pages? (user noted this - worth exploring)
 - GitHub Actions primer/references needed
+- Project page: order manually by `weight`, group by `status`, or keep date ordering?
+- Theme: should Catppuccin be a subtle accent pass or full Latte/Mocha site theme?

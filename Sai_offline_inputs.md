@@ -1,4 +1,35 @@
 $ Todo
+
+# Project page controls
+
+Need the Projects page to stay easy to maintain as more projects are added.
+
+[ ] Add a simple manual ordering field, likely `weight`, to project front matter so cards can be arranged however Sai wants.
+[ ] Add optional `status` front matter, for example `Completed`, `Ongoing`, `WIP`, `Idea`, and decide whether to show it as a badge or use it for grouping.
+[ ] Document the "new project" template so adding a project is just: create one markdown file, add title/date/description/status/weight/image.
+[ ] Explore layout options:
+    - current 2-column image cards
+    - 3-column compact grid
+    - one featured project + smaller cards
+    - grouped by status
+    - compact text-first list for older/smaller projects
+
+# Catppuccin / visual theme
+
+Possible, but likely as custom CSS overrides inside Hextra rather than a ready-made plugin.
+
+[ ] Explore Catppuccin Latte for light mode and Mocha for dark mode.
+[ ] Check whether Hextra color variables can cover most of it cleanly before overriding too many component styles.
+[ ] If doing this, theme navbar, links, cards, borders, backgrounds, code blocks, and tag pills together so it feels intentional.
+[ ] Keep this as a focused visual pass later, after content/project structure is stable.
+
+# Content Sai needs to rewrite
+
+[ ] Search `SAI-EDIT` in VS Code and replace AI-drafted text in `content/about.md`.
+[ ] Search `SAI-EDIT` in VS Code and replace AI-drafted text in `content/now.md`.
+[ ] Fill `content/lists.md`, then remove `draft: true`.
+[ ] Fill `content/principles.md`, then remove `draft: true`.
+
 # Humans LLM's switch
 
 i saw the parallel.ai website which has this toggle of Human, Machine and when we select machine the entire page gets rendered into text format. we can do that for hextra pages as well
@@ -65,5 +96,4 @@ Basic Setup
 At minimum, include favicon.svg in your static folder. This will be used as the default favicon for your site.
 
 You can create an adaptive SVG favicon that responds to system theme preferences by using CSS media queries within the SVG itself, following the approach described in Building an Adaptive Favicon.
-
 
