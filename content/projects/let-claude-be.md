@@ -10,11 +10,11 @@ tags:
 draft: false
 description: "An ongoing experiment: give Claude hardware/creative freedom and see what it builds"
 images:
-  - /project-images/let-claude-be-cover.png
+  - /project-images/let-claude-be-cover.jpg
 imageStyle: "object-fit: contain; aspect-ratio: 16/9; background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); padding: 1.5rem;"
 ---
 
-![Let Claude Be](/project-images/let-claude-be-cover.png)
+![Let Claude Be](/project-images/let-claude-be-cover.jpg)
 
 *Co-created with Claude (Anthropic)*
 
@@ -88,4 +88,3 @@ The results are revealing — Claude gravitates toward:
 - Building useful tools (practical instinct)
 - Exploring mathematical beauty (curiosity)
 - Reflecting on its own nature (self-awareness?)
-

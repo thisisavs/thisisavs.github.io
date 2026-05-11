@@ -1,5 +1,6 @@
 ---
 title: "Principles"
+draft: true
 ---
 
 Things I believe and try to live by.
@@ -13,4 +14,3 @@ Things I believe and try to live by.
 3. 
 
 -->
-

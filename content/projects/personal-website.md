@@ -49,15 +49,16 @@ The Celtic owl was generated using NanoBanana (Google Gemini). Went through seve
 - [x] Homepage with recent posts and projects
 - [x] Blog section (with migrated WordPress posts from 2014-2016)
 - [x] TIL (Today I Learned) section
-- [x] Projects section (you're looking at it)
+- [x] Projects section with generated cards
 - [x] Dark/light mode with adaptive favicon
 - [x] Celtic owl logo in navbar
+- [x] About and Now pages cleaned up enough to publish
+- [x] Public images resized and EXIF metadata stripped
 
 ## Still to do
 
-- [ ] Fill out About page properly
-- [ ] Update /now page
 - [ ] Set up GitHub Actions for auto-deploy
+- [ ] Fill out Lists and Principles when ready
 - [ ] Maybe add llms.txt support
 
 *Yes, an AI helped write the description of the website that the AI helped build. It's turtles all the way down.*

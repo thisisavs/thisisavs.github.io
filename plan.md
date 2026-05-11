@@ -14,7 +14,7 @@ Simple, professional personal website. Markdown files → git push → live site
 | Why not Django/Python | Overkill | User knows Python but Django requires paid hosting, databases, maintenance |
 | Theme | Hextra | TIL/notes-focused aesthetic, Notion-like sidebar nav, simpler than Congo |
 | Theme install method | Git submodule | Go not installed, avoids extra dependencies |
-| Section layouts | `type: blog` | TIL/Blog/Projects use blog-style listing (content + posts below), not docs-style sidebar |
+| Section layouts | Blog-style + custom projects | TIL/Blog use Hextra blog listings; Projects uses a generated card layout from project front matter |
 | Content workflow | Obsidian → copy to Hugo | User writes in Obsidian, manually copies to content/ when ready |
 | Logo/Favicon | Celtic owl (PNG) | Matches user's Odin tattoo aesthetic; owl = wisdom; PNG over SVG (complex design) |
 | Favicon dark mode | Separate PNGs + media queries | Hextra's SVG approach didn't work; custom favicons.html partial |
@@ -28,6 +28,51 @@ Simple, professional personal website. Markdown files → git push → live site
 - Priority: Clean professional look, simplicity, no cost
 - See `ideas for website.md` for full feature wishlist
 - See `Sai_offline_inputs.md` for additional feature ideas
+
+---
+
+## MacBook Resume Plan (2026-05-09)
+
+Goal: make the project safe to continue locally on this Mac before publishing anything.
+
+### Active Tasks
+- [x] Create a cleanup branch for Mac resume work.
+- [x] Update Hextra submodule so the site builds with current Hugo.
+- [x] Verify `hugo --gc --minify`.
+- [x] Verify `hugo server` local preview.
+- [x] Remove stray temp file: `layouts/index.html.tmp.9964.1768650967367`.
+- [x] Rename `content/til/05_wsl for linux.md` to `content/til/05_wsl-for-linux.md`.
+- [x] Finish or hide visible placeholder pages: About, Now, Lists, Principles.
+- [x] Decide whether Projects should be manually hardcoded or generated from project pages.
+- [x] Compress oversized images and fix mismatched image extensions.
+- [x] Strip EXIF metadata from public photos/images where needed.
+- [x] Update `CLAUDE.md` and this plan with Mac setup instructions.
+
+### Parked For Later
+- GitHub Actions deployment.
+- GitHub Pages settings and live publishing.
+- Custom domain.
+- `llms.txt` / Human-Machine toggle.
+- Anonymous comments link.
+- Personal/professional switch.
+
+### Current Mac Notes
+- Local repo path: `/Users/sai/dev/website/thisisavs.github.io`
+- Hugo installed via Homebrew: `hugo v0.161.1+extended`
+- Cleanup branch: `macbook-resume-cleanup`
+- Original pinned Hextra commit failed with current Hugo due to an RSS template compatibility issue.
+- Hextra updated from `c4a3947` to `c9feec7`; production build and local preview now work.
+- Hugo config now uses `locale = 'en-us'` instead of deprecated `languageCode`.
+- Use `hugo --gc --minify --cleanDestinationDir` for production verification so stale draft output is removed.
+
+### Completed (May 11 2026 Cleanup)
+- Removed the stray homepage temp file.
+- Renamed WSL TIL slug to `05_wsl-for-linux.md`.
+- Replaced visible About and Now placeholders with lightweight real copy.
+- Marked Lists and Principles as drafts until they have real content.
+- Added `layouts/projects/list.html` so project cards are generated from project page front matter.
+- Renamed `let-claude-be-cover.png` to `let-claude-be-cover.jpg` because the file was JPEG data.
+- Resized/optimized public images and rewrote JPEGs without EXIF metadata, including profile photos and the old `books-shelf.jpg` GPS metadata.
 
 ---
 

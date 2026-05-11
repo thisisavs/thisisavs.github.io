@@ -1,5 +1,6 @@
 ---
 title: "Lists"
+draft: true
 ---
 
 Curated collections of things I find useful, interesting, or worth remembering.
@@ -30,4 +31,3 @@ Curated collections of things I find useful, interesting, or worth remembering.
 - Tool name - What I use it for
 
 -->
-

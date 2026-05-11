@@ -16,7 +16,7 @@ hugo server
 # → http://localhost:1313/
 
 # Production build
-hugo
+hugo --gc --minify --cleanDestinationDir
 # → outputs to public/
 
 # Check theme submodule status
@@ -31,19 +31,20 @@ No npm/yarn/pip needed. Hugo is the only dependency.
 ```
 content/
 ├── _index.md          # Homepage (uses layouts/index.html)
-├── about.md           # About page (partially filled)
+├── about.md           # About page
 ├── now.md             # /now page
-├── lists.md           # Curated lists (placeholder)
-├── principles.md      # Personal principles (placeholder)
+├── lists.md           # Curated lists draft
+├── principles.md      # Personal principles draft
 ├── til/               # Today I Learned (type: blog)
 ├── blog/              # Blog posts (type: blog)
-└── projects/          # Project portfolio (type: blog)
+└── projects/          # Project portfolio
 ```
 
-Each section uses `type: blog` in `_index.md` for blog-style listings.
+TIL and Blog use Hextra's blog-style listings. Projects uses a custom generated card layout from project page front matter.
 
 ### Custom Layouts
 - `layouts/index.html` - Homepage with hero, recent content columns, project cards
+- `layouts/projects/list.html` - Generated project card grid
 - `layouts/_partials/favicons.html` - Custom favicon loader with light/dark mode media queries
 
 ### Static Assets
@@ -52,14 +53,14 @@ Each section uses `type: blog` in `_index.md` for blog-style listings.
 - Favicons: PNG-based system with dark mode variants (`favicon-dark-*.png`)
 
 ### Theme
-Hextra v0.11.1 installed as git submodule in `themes/hextra/`. No Go required.
+Hextra installed as git submodule in `themes/hextra/`. Current local submodule is `c9feec7` (`v0.12.3-2-gc9feec7`). No Go dependency is needed for the site workflow.
 
 ## Key Decisions
 
 | Decision | Choice | Why |
 |----------|--------|-----|
 | Theme install | Git submodule | No Go dependency |
-| Section layouts | `type: blog` | Blog-style listing, not docs-style sidebar |
+| Section layouts | Blog-style + generated projects | TIL/Blog list posts; Projects cards come from project front matter |
 | Favicon dark mode | Separate PNGs + media queries | Hextra's SVG approach didn't work |
 | Logo | Celtic owl PNG | Matches user's aesthetic preference |
 
@@ -87,31 +88,58 @@ description: "Optional summary for listings"
 - Priority: Simplicity, no cost, clean professional look
 - See `Sai_offline_inputs.md` for user's idea backlog
 
-## Current Status (as of 2026-01-31)
+## Current Status (as of 2026-05-11)
 
 ### What's Done
 - ✅ Homepage with hero, recent TIL/Blog columns, project image cards (6-column grid)
 - ✅ Celtic owl logo + favicon system (light/dark mode)
 - ✅ TIL section with 8 entries (numbered prefixes for ordering)
 - ✅ Blog section with 5 migrated WordPress posts + 1 new essay ("Let there be light")
-- ✅ Projects section with 4 image cards
+- ✅ Projects section with 4 generated image cards
 - ✅ Tags display enabled (on listings + TOC sidebar)
 - ✅ Co-author disclaimers standardized (top of content, after cover images)
 - ✅ "Last updated" date enabled (`displayUpdatedDate = true` in hugo.toml)
-- ✅ About page partially filled (photo, AI tool stack, links, card nav)
-- ✅ Lists page created (placeholder with template)
-- ✅ Principles page created (placeholder with template)
+- ✅ About page has lightweight public copy, photo, AI tool stack, links, card nav
+- ✅ Now page has lightweight public copy
+- ✅ Lists and Principles exist as drafts until real content is ready
+- ✅ Mac cleanup branch builds with Hugo v0.161.1 after Hextra submodule update
+- ✅ Public images resized/optimized; JPEG EXIF metadata stripped from profile photos and blog/project images
 
 ### What's Next (User's Tasks)
-1. **About page** - finish filling in real content (current job, past experience, side projects)
-2. **Now page** - fill in content (`content/now.md`)
-3. **Lists page** - fill in curated lists (books, tools, advice)
-4. **Principles page** - fill in personal principles
-5. **GitHub Actions** - user learning, will set up auto-deploy
-6. **Add `lastmod` to existing TIL/Blog posts** - for transparency on older content
+1. **Lists page** - fill in curated lists, then remove `draft: true`
+2. **Principles page** - fill in personal principles, then remove `draft: true`
+3. **GitHub Actions** - user learning, will set up auto-deploy
+4. **Add `lastmod` to existing TIL/Blog posts** - for transparency on older content
 
 ### Parked Ideas
 - LLMs.txt support with Human/Machine toggle (see `Sai_offline_inputs.md`)
+
+## Session Notes (2026-05-11)
+
+### Mac Resume Cleanup
+- Branch: `macbook-resume-cleanup`
+- Hextra submodule updated from `c4a3947` to `c9feec7` so current Hugo builds cleanly.
+- `hugo.toml` now uses `locale = 'en-us'` instead of deprecated `languageCode`.
+- Production verification command: `hugo --gc --minify --cleanDestinationDir`
+- Local preview command: `hugo server --bind 127.0.0.1 --port 1313 --cleanDestinationDir`
+
+### Public Placeholder Cleanup
+- Removed visible placeholders from `content/about.md` and `content/now.md`.
+- Marked `content/lists.md` and `content/principles.md` as drafts.
+- Removed About page cards pointing to draft-only pages.
+
+### Generated Projects Page
+- Added `layouts/projects/list.html`.
+- `content/projects/_index.md` is now just intro copy; project cards are generated from each project page's `description`, `images`, and `imageStyle`.
+
+### Image Hygiene
+- Renamed `static/project-images/let-claude-be-cover.png` to `.jpg` because the file content was JPEG.
+- Resized/optimized large public images:
+  - `owl-babies-cover.jpg`: ~9.7 MB to ~0.45 MB
+  - `let-claude-be-cover.jpg`: ~2.4 MB to ~0.13 MB
+  - `Sai_Photo_Square.jpg`: ~1.2 MB to ~0.07 MB
+  - `books-shelf.jpg`: ~0.42 MB to ~0.08 MB
+- Rewrote public JPEGs without EXIF; this removed Apple device metadata from profile photos and GPS metadata from `books-shelf.jpg`.
 
 ## Session Notes (2026-01-31)
 
@@ -144,8 +172,8 @@ Migrated posts from `thisisavssai.wordpress.com`:
 - Posts have note at top: "*Originally published on my old WordPress blog...*"
 
 ### Image Cards Implementation
-- Projects page uses Hextra `{{< cards >}}` shortcode with `image` param
-- Homepage uses same styling via custom template (copies Hextra's card.html logic)
+- Projects page uses `layouts/projects/list.html` to generate cards from project page front matter
+- Homepage uses similar styling via custom template (copies Hextra's card.html logic)
 - Images stored in `static/project-images/`
 - Use `imageStyle="object-fit: cover; aspect-ratio: 16/9;"` for consistency
 
@@ -154,7 +182,7 @@ Migrated posts from `thisisavssai.wordpress.com`:
 |---------|--------|-------------|
 | Competitor News Digest | Completed | `/project-images/competitor-news-digest-cover.png` (from GitHub repo) |
 | Owl Babies | WIP | `/project-images/owl-babies-cover.jpg` |
-| Let Claude Be | Ongoing | `/project-images/let-claude-be-cover.png` (generated via NanoBanana) |
+| Let Claude Be | Ongoing | `/project-images/let-claude-be-cover.jpg` (generated via NanoBanana) |
 | This Website | WIP | `/project-images/personal-website-cover.png` |
 
 ### Cover Image Generation

@@ -1,49 +1,44 @@
 ---
 title: "Now"
+lastmod: 2026-05-11
 ---
 
 *This is a [/now page](https://nownownow.com/about). It's what I'm focused on at this point in my life.*
 
-**Last updated:** [Month Year]
+<!-- SAI-EDIT: Update this date when you replace the AI-drafted notes below. -->
+**Last updated:** May 2026
 
 ---
 
 ## Work
 
-<!-- What's your main professional focus right now? -->
-- [Current work focus or project]
-- [Any career moves, learning, or changes]
+<!-- SAI-EDIT: AI-drafted. Replace with what you are actually focused on right now. -->
+- Continuing my market research work.
+- Getting this personal website cleaned up, local-first, and ready to publish without drama.
 
 ---
 
 ## Learning
 
-<!-- What are you studying, reading, or trying to understand? -->
-- [Book you're reading]
-- [Skill you're developing]
-- [Topic you're exploring]
+<!-- SAI-EDIT: AI-drafted. Replace with what you are actually learning now. -->
+- Hugo, GitHub Pages, and GitHub Actions well enough to maintain this site myself.
+- Practical AI workflows: coding agents, research automation, image/video generation, and where these tools actually help.
+- Raspberry Pi, Linux, and the small bits of infrastructure that make projects feel less mysterious.
 
 ---
 
 ## Building
 
-<!-- Side projects, experiments, things you're making -->
-- [Project 1]
-- [Project 2]
-
----
-
-## Life
-
-<!-- Non-work stuff: health, hobbies, location, life changes -->
-- [Where you're living]
-- [Health/fitness focus]
-- [Hobbies or interests]
+<!-- SAI-EDIT: AI-drafted. Replace with active projects you want public. -->
+- This markdown-first personal website.
+- A running TIL archive for things I learn while building.
+- AI-assisted experiments like the competitor news digest, Let Claude Be, and a small animated film project.
 
 ---
 
 ## On My Mind
 
-<!-- What's occupying your thoughts lately? Optional but interesting. -->
-- [Question you're pondering]
-- [Thing you're excited/worried about]
+<!-- SAI-EDIT: AI-drafted. Replace with your own questions and obsessions. -->
+- How to write for both humans and machines without making the site feel soulless.
+- How to keep tools simple enough that I actually keep using them.
+- How much of a personal website should be polished, and how much should stay alive and a little messy.
