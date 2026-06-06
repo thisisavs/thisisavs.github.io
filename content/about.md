@@ -29,12 +29,13 @@ I am especially interested in practical AI workflows, research automation, creat
 
 <!-- SAI-EDIT: Check this list and update tool names/use cases. -->
 #### Personal
-- 💖 Claude Code
+- Hermes Agent
+- Codex, Claude Code
 - Nano Banana Pro and Veo for images and video
 - ChatGPT
 
 #### At Work
-- Microsoft Copilot
+- Copilot, Copilot Cowork
 - Dataiku
 - Copilot Studio
 
